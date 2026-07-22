@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Kelas 10 DKV 1</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- SheetJS Library for Excel Import & Export -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <!-- Tailwind Config for Custom Colors/Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6', // Teal
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-gray-200 shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-blue-600 flex items-center justify-center text-white font-display font-bold text-lg shadow-lg">
+                        DKV
+                    </div>
+                    <span class="font-display font-bold text-xl text-gray-900 tracking-tight">X DKV 1</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#beranda" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Beranda</a>
+                    <a href="#biodata" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Wali Kelas</a>
+                    <a href="#struktur" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Struktur</a>
+                    <a href="#jadwal" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Jadwal</a>
+                    <a href="#inventaris" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Inventaris</a>
+                    <button onclick="openExcelManagerModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-full font-medium transition-all shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-file-excel"></i> Database Excel
+                    </button>
+                    <a href="#voting" class="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2 rounded-full font-medium transition-all shadow-md hover:shadow-lg flex items-center gap-2">
+                        <i class="fa-solid fa-check-to-slot"></i> Voting & Hasil
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand-600 focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1 flex flex-col">
+                <a href="#beranda" class="mobile-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600">Beranda</a>
+                <a href="#biodata" class="mobile-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600">Biodata Wali Kelas</a>
+                <a href="#struktur" class="mobile-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600">Struktur Kelas</a>
+                <a href="#jadwal" class="mobile-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600">Jadwal Pelajaran</a>
+                <a href="#inventaris" class="mobile-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600">Inventaris Kelas</a>
+                <button onclick="openExcelManagerModal(); document.getElementById('mobile-menu').classList.add('hidden');" class="mt-1 block w-full px-3 py-3 rounded-md text-base font-medium bg-emerald-600 text-white text-center shadow-sm">
+                    <i class="fa-solid fa-file-excel mr-2"></i> Database & Backup Excel
+                </button>
+                <a href="#voting" class="mobile-link mt-2 block px-3 py-3 rounded-md text-base font-medium bg-brand-600 text-white hover:bg-brand-700 text-center shadow-sm">Voting Pengurus</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-16">
+        <section id="beranda" class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gray-900">
+            <div class="absolute inset-0 z-0">
+                <img src="image/YAPALIS.jpg" alt="Students Collaboration" class="w-full h-full object-cover opacity-30 mix-blend-overlay">
+                <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent"></div>
+            </div>
+            
+            <div class="absolute top-1/4 left-10 w-24 h-24 bg-brand-500 rounded-full mix-blend-multiply filter blur-2xl opacity-50 animate-blob z-0"></div>
+            <div class="absolute top-1/3 right-10 w-32 h-32 bg-blue-500 rounded-full mix-blend-multiply filter blur-2xl opacity-50 animate-blob z-0"></div>
+
+            <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+                <span class="inline-block py-1 px-3 rounded-full bg-brand-500/20 text-green-300 backdrop-blur-sm border border-brand-500/30 font-medium text-sm mb-6 uppercase tracking-wider">
+                    Tahun Ajaran 2026/2027
+                </span>
+                <h1 class="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight">
+                    DAHULUKAN ADAB BARU ILMU <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-blue-400">X DKV 1</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    Website portal resmi kelas X Desain Komunikasi Visual 1. Pusat informasi jadwal, inventaris, dan sistem demokrasi kelas kita.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#voting" class="w-full sm:w-auto px-8 py-4 bg-brand-600 hover:bg-brand-500 text-white rounded-full font-semibold transition-all shadow-[0_0_20px_rgba(20,184,166,0.4)] hover:shadow-[0_0_30px_rgba(20,184,166,0.6)] flex items-center justify-center gap-2 text-lg">
+                        <i class="fa-solid fa-vote-yea"></i> Mulai Voting
+                    </a>
+                    <a href="#jadwal" class="w-full sm:w-auto px-8 py-4 bg-white/10 hover:bg-white/20 text-white rounded-full font-semibold transition-all backdrop-blur-sm border border-white/20 flex items-center justify-center gap-2 text-lg">
+                        <i class="fa-regular fa-calendar-alt"></i> Lihat Jadwal
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="biodata" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-sm font-bold text-brand-600 tracking-wide uppercase">Pembimbing Kita</h2>
+                    <h3 class="mt-2 text-3xl md:text-4xl font-display font-bold text-gray-900">Biodata Wali Kelas</h3>
+                    <div class="mt-4 w-16 h-1 bg-brand-500 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="bg-gray-50 rounded-3xl overflow-hidden shadow-xl border border-gray-100 max-w-4xl mx-auto">
+                    <div class="flex flex-col md:flex-row">
+                        <div class="md:w-2/5 relative">
+                            <img src="image/ari.PNG" alt="Wali Kelas" class="w-full h-full object-cover min-h-[300px]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent md:hidden"></div>
+                            <div class="absolute bottom-4 left-4 md:hidden text-white">
+                                <h4 class="text-2xl font-bold">Bpk. Moch Ari Aswoko, S.Kom.,Gr.</h4>
+                                <p class="text-sm text-gray-200">Wali Kelas X DKV 1</p>
+                            </div>
+                        </div>
+                        <div class="md:w-3/5 p-8 md:p-12 flex flex-col justify-center">
+                            <div class="hidden md:block mb-6">
+                                <h4 class="text-3xl font-display font-bold text-gray-900">Bpk. Moch Ari Aswoko, S.Kom,Gr.</h4>
+                                <p class="text-brand-600 font-medium text-lg mt-1">Guru Produktif DKV & Wali Kelas</p>
+                            </div>
+                            
+                            <blockquote class="italic text-gray-600 mb-8 border-l-4 border-brand-500 pl-4 bg-gray-100 p-4 rounded-r-lg">
+                                "Kreativitas bukan hanya tentang menggambar yang bagus, tapi bagaimana kita memecahkan masalah melalui visual yang bermakna. Mari jadikan kelas ini sebagai kanvas karya terbaik kita."
+                            </blockquote>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 shrink-0">
+                                        <i class="fa-solid fa-graduation-cap"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500 font-medium">Pendidikan</p>
+                                        <p class="text-gray-900 font-semibold">S1 SARJANA INFORMATIKA </p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600 shrink-0">
+                                        <i class="fa-solid fa-book-open"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500 font-medium">Mata Pelajaran</p>
+                                        <p class="text-gray-900 font-semibold">Dasar Desain Grafis, Nirmana, Tipografi</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500 font-medium">Kontak</p>
+                                        <p class="text-gray-900 font-semibold">ari.aswoko@smkyapalis-krian.sch.id</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="struktur" class="py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-sm font-bold text-brand-600 tracking-wide uppercase">Organisasi</h2>
+                    <h3 class="mt-2 text-3xl md:text-4xl font-display font-bold text-gray-900">Struktur Kelas X DKV 1</h3>
+                    <div class="mt-4 w-16 h-1 bg-brand-500 mx-auto rounded-full"></div>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto" id="struktur-subtitle">Posisi saat ini dapat diperbarui secara otomatis berdasarkan hasil voting suara terbanyak.</p>
+                </div>
+
+                <div class="relative max-w-5xl mx-auto">
+                    <!-- Wali Kelas -->
+                    <div class="flex justify-center mb-8 relative z-10">
+                        <div class="bg-white border-2 border-brand-500 rounded-2xl p-4 shadow-lg w-64 text-center">
+                            <div class="w-16 h-16 mx-auto bg-brand-100 rounded-full flex items-center justify-center text-brand-600 mb-3">
+                                <i class="fa-solid fa-user-tie text-2xl"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-900">Bpk. Moch Ari Aswoko</h4>
+                            <p class="text-sm text-brand-600 font-medium">Wali Kelas</p>
+                        </div>
+                    </div>
+
+                    <!-- Ketua & Wakil -->
+                    <div class="flex flex-col md:flex-row justify-center gap-8 md:gap-16 mb-8 relative z-10">
+                        <div id="card-ketua" class="bg-white border border-gray-200 rounded-2xl p-4 shadow-md w-64 text-center opacity-70 border-dashed transition-all">
+                            <div class="w-12 h-12 mx-auto bg-gray-100 rounded-full flex items-center justify-center text-gray-400 mb-2 font-icon">
+                                <i class="fa-solid fa-crown text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-700 struct-name">Menunggu Voting</h4>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider font-semibold">Ketua Kelas</p>
+                        </div>
+                        <div id="card-wakil" class="bg-white border border-gray-200 rounded-2xl p-4 shadow-md w-64 text-center opacity-70 border-dashed transition-all">
+                            <div class="w-12 h-12 mx-auto bg-gray-100 rounded-full flex items-center justify-center text-gray-400 mb-2 font-icon">
+                                <i class="fa-solid fa-star text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-700 struct-name">Menunggu Voting</h4>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider font-semibold">Wakil Ketua</p>
+                        </div>
+                    </div>
+
+                    <!-- Sekretaris & Bendahara -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+                        <div id="card-sekretaris1" class="bg-white border border-gray-200 rounded-2xl p-4 shadow-md text-center opacity-70 border-dashed transition-all">
+                            <div class="w-10 h-10 mx-auto bg-gray-100 rounded-full flex items-center justify-center text-gray-400 mb-2">
+                                <i class="fa-solid fa-pen-nib"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-700 text-sm struct-name">Menunggu Voting</h4>
+                            <p class="text-[10px] text-gray-500 uppercase tracking-wider font-semibold">Sekretaris 1</p>
+                        </div>
+                        <div id="card-sekretaris2" class="bg-white border border-gray-200 rounded-2xl p-4 shadow-md text-center opacity-70 border-dashed transition-all">
+                            <div class="w-10 h-10 mx-auto bg-gray-100 rounded-full flex items-center justify-center text-gray-400 mb-2">
+                                <i class="fa-solid fa-pen"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-700 text-sm struct-name">Menunggu Voting</h4>
+                            <p class="text-[10px] text-gray-500 uppercase tracking-wider font-semibold">Sekretaris 2</p>
+                        </div>
+                        <div id="card-bendahara1" class="bg-white border border-gray-200 rounded-2xl p-4 shadow-md text-center opacity-70 border-dashed transition-all">
+                            <div class="w-10 h-10 mx-auto bg-gray-100 rounded-full flex items-center justify-center text-gray-400 mb-2">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-700 text-sm struct-name">Menunggu Voting</h4>
+                            <p class="text-[10px] text-gray-500 uppercase tracking-wider font-semibold">Bendahara 1</p>
+                        </div>
+                        <div id="card-bendahara2" class="bg-white border border-gray-200 rounded-2xl p-4 shadow-md text-center opacity-70 border-dashed transition-all">
+                            <div class="w-10 h-10 mx-auto bg-gray-100 rounded-full flex items-center justify-center text-gray-400 mb-2">
+                                <i class="fa-solid fa-coins"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-700 text-sm struct-name">Menunggu Voting</h4>
+                            <p class="text-[10px] text-gray-500 uppercase tracking-wider font-semibold">Bendahara 2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="jadwal" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                    <div>
+                        <h2 class="text-sm font-bold text-brand-600 tracking-wide uppercase">Kegiatan KBM</h2>
+                        <h3 class="mt-2 text-3xl md:text-4xl font-display font-bold text-gray-900">Jadwal Pelajaran</h3>
+                        <div class="mt-4 w-16 h-1 bg-brand-500 rounded-full"></div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="exportScheduleToExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-bold text-sm transition-all shadow-md flex items-center gap-2">
+                            <i class="fa-solid fa-file-excel"></i> Export Excel
+                        </button>
+                        <button onclick="openScheduleModal()" class="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm transition-all shadow-md flex items-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Tambah Jadwal
+                        </button>
+                    </div>
+                </div>
+
+                <div id="schedule-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                    <!-- Schedule items injected dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <section id="inventaris" class="py-24 bg-gray-900 text-white relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                    <div>
+                        <h2 class="text-sm font-bold text-brand-400 tracking-wide uppercase">Aset Fasilitas</h2>
+                        <h3 class="mt-2 text-3xl md:text-4xl font-display font-bold text-white">Inventaris Kelas</h3>
+                        <div class="mt-4 w-16 h-1 bg-brand-500 rounded-full"></div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="exportInventoryToExcel()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl font-bold text-sm transition-all shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-excel"></i> Export Excel
+                        </button>
+                        <button onclick="openInventoryModal()" class="bg-brand-600 hover:bg-brand-500 text-white px-5 py-2.5 rounded-xl font-bold text-sm transition-all shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Tambah Barang
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-2xl shadow-xl overflow-hidden border border-gray-700">
+                    <div class="overflow-x-auto hide-scroll">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-900/50 text-gray-300 text-sm uppercase tracking-wider">
+                                    <th class="p-4 font-semibold border-b border-gray-700 w-16 text-center">No</th>
+                                    <th class="p-4 font-semibold border-b border-gray-700">Nama Barang</th>
+                                    <th class="p-4 font-semibold border-b border-gray-700 text-center">Jumlah</th>
+                                    <th class="p-4 font-semibold border-b border-gray-700">Kondisi</th>
+                                    <th class="p-4 font-semibold border-b border-gray-700">Catatan</th>
+                                    <th class="p-4 font-semibold border-b border-gray-700 text-center w-28">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-tbody" class="text-sm divide-y divide-gray-700/50">
+                                <!-- Injected dynamically via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="voting" class="py-24 bg-gray-50 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-8">
+                    <span class="inline-block py-1 px-3 rounded-full bg-brand-100 text-brand-700 font-bold text-sm mb-4">DEMOKRASI KELAS</span>
+                    <h2 class="text-3xl md:text-5xl font-display font-bold text-gray-900 mb-4">Voting & Hasil Pengurus Kelas</h2>
+                </div>
+
+                <!-- View Switcher -->
+                <div class="flex justify-center mb-10">
+                    <div class="bg-gray-200 p-1.5 rounded-2xl inline-flex flex-wrap justify-center gap-1 border border-gray-300">
+                        <button id="mode-vote-btn" onclick="switchVotingView('vote')" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 bg-white text-gray-900 shadow-sm">
+                            <i class="fa-solid fa-box-archive"></i> Bilik Voting
+                        </button>
+                        <button id="mode-results-btn" onclick="switchVotingView('results')" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 text-gray-600 hover:text-gray-900">
+                            <i class="fa-solid fa-chart-pie"></i> Rekapitulasi Hasil Live
+                        </button>
+                        <button id="mode-manage-btn" onclick="switchVotingView('manage')" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 text-gray-600 hover:text-gray-900">
+                            <i class="fa-solid fa-pen-to-square"></i> Kelola Nama Kandidat
+                        </button>
+                    </div>
+                </div>
+
+                <!-- View 1: Bilik Voting -->
+                <div id="voting-bilik-view">
+                    <div class="flex flex-wrap justify-center gap-2 md:gap-4 mb-12 border-b border-gray-200 pb-4" id="voting-tabs">
+                        <!-- Tab buttons injected by JS -->
+                    </div>
+
+                    <div id="voting-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 min-h-[300px]">
+                        <!-- Candidate cards injected by JS -->
+                    </div>
+                </div>
+
+                <!-- View 2: Live Results -->
+                <div id="voting-results-view" class="hidden">
+                    <div class="flex flex-col md:flex-row justify-between items-center bg-brand-900 text-white p-6 rounded-2xl mb-8 gap-4 shadow-lg">
+                        <div>
+                            <h3 class="text-xl font-bold font-display flex items-center gap-2">
+                                <i class="fa-solid fa-square-poll-vertical text-brand-400"></i> Rekapitulasi Suara Live
+                            </h3>
+                            <p class="text-sm text-brand-200">Perolehan suara saat ini secara real-time.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button onclick="exportVotingToExcel()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-semibold transition-all shadow-md flex items-center gap-2 text-sm">
+                                <i class="fa-solid fa-file-excel"></i> Download Rekap Excel
+                            </button>
+                            <button onclick="openResetModal()" class="px-4 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl font-semibold transition-all shadow-md flex items-center gap-2 text-sm">
+                                <i class="fa-solid fa-rotate-left"></i> Reset Hasil Voting
+                            </button>
+                            <button onclick="applyResultsToStructure()" class="px-5 py-2.5 bg-brand-500 hover:bg-brand-400 text-white rounded-xl font-semibold transition-all shadow-md flex items-center gap-2 text-sm">
+                                <i class="fa-solid fa-diagram-project"></i> Terapkan Hasil ke Struktur Kelas
+                            </button>
+                        </div>
+                    </div>
+                    <div id="results-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Results injected by JS -->
+                    </div>
+                </div>
+
+                <!-- View 3: Kelola Kandidat (This was missing in your original code) -->
+                <div id="voting-manage-view" class="hidden">
+                    <div class="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm mb-6">
+                        <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6 border-b border-gray-100 pb-6">
+                            <div>
+                                <h3 class="text-xl font-bold font-display text-gray-900 flex items-center gap-2">
+                                    <i class="fa-solid fa-users-gear text-brand-500"></i> Kelola Kandidat Pengurus
+                                </h3>
+                                <p class="text-sm text-gray-500 mt-1">Tambah, edit, atau hapus nama siswa yang mencalonkan diri.</p>
+                            </div>
+                            <button onclick="openCandidateModal()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl font-semibold transition-all shadow-md flex items-center gap-2 text-sm">
+                                <i class="fa-solid fa-user-plus"></i> Tambah Kandidat
+                            </button>
+                        </div>
+                        
+                        <div class="flex flex-col md:flex-row gap-4 mb-6">
+                            <div class="w-full md:w-1/3">
+                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Pilih Jabatan Kelas</label>
+                                <select id="manage-position-select" onchange="renderManageView()" class="w-full bg-gray-50 border border-gray-300 rounded-xl p-3 text-sm font-semibold focus:ring-brand-500 focus:border-brand-500">
+                                    <option value="ketua">Ketua Kelas</option>
+                                    <option value="wakil">Wakil Ketua</option>
+                                    <option value="bendahara1">Bendahara 1</option>
+                                    <option value="bendahara2">Bendahara 2</option>
+                                    <option value="sekretaris1">Sekretaris 1</option>
+                                    <option value="sekretaris2">Sekretaris 2</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="manage-candidates-list" class="space-y-3">
+                            <!-- Candidate list rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Excel Database Management Modal -->
+    <div id="excel-manager-modal" class="fixed inset-0 z-[110] bg-gray-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 md:p-8 max-w-2xl w-full shadow-2xl border border-gray-100 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-gray-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-xl">
+                        <i class="fa-solid fa-file-excel"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 font-display">Database & Backup Excel (.xlsx)</h3>
+                        <p class="text-xs text-gray-500">Kelola simpanan data portal kelas langsung menggunakan format spreadsheet Excel.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeExcelManagerModal()" class="text-gray-400 hover:text-gray-600 p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Export Database Utama -->
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5">
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <h4 class="font-bold text-emerald-900 text-lg flex items-center gap-2">
+                                <i class="fa-solid fa-download"></i> Export Seluruh Database Portal
+                            </h4>
+                            <p class="text-sm text-emerald-700 mt-1">Unduh seluruh data (Jadwal, Inventaris, Rekap Suara, dan Kandidat) menjadi **1 file Excel** dengan tab multi-sheet.</p>
+                        </div>
+                        <button onclick="exportAllToExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-md shrink-0 flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-file-arrow-down"></i> Export All Sheet
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Export Parsial & Import Section -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Import Excel Jadwal -->
+                    <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4">
+                        <h5 class="font-bold text-gray-800 text-sm mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-days text-brand-600"></i> Import Jadwal Pelajaran
+                        </h5>
+                        <p class="text-xs text-gray-500 mb-4">Unggah file Excel (.xlsx / .csv) berisi kolom: <b>Hari, Jam, Mata Pelajaran, Guru</b>.</p>
+                        <label class="cursor-pointer bg-white border border-gray-300 hover:border-brand-500 text-gray-700 font-semibold px-4 py-2 rounded-xl text-xs flex items-center justify-center gap-2 shadow-sm transition-all">
+                            <i class="fa-solid fa-file-import text-brand-600"></i> Pilih File Excel Jadwal
+                            <input type="file" accept=".xlsx, .xls, .csv" onchange="importScheduleFromExcel(event)" class="hidden">
+                        </label>
+                    </div>
+
+                    <!-- Import Excel Inventaris -->
+                    <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4">
+                        <h5 class="font-bold text-gray-800 text-sm mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-boxes-stacked text-amber-600"></i> Import Inventaris Kelas
+                        </h5>
+                        <p class="text-xs text-gray-500 mb-4">Unggah file Excel (.xlsx / .csv) berisi kolom: <b>Nama Barang, Jumlah, Kondisi, Catatan</b>.</p>
+                        <label class="cursor-pointer bg-white border border-gray-300 hover:border-amber-500 text-gray-700 font-semibold px-4 py-2 rounded-xl text-xs flex items-center justify-center gap-2 shadow-sm transition-all">
+                            <i class="fa-solid fa-file-import text-amber-600"></i> Pilih File Excel Inventaris
+                            <input type="file" accept=".xlsx, .xls, .csv" onchange="importInventoryFromExcel(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Petunjuk / Tutorial Format Excel -->
+                <div class="bg-gray-100 rounded-2xl p-4 text-xs text-gray-600 space-y-1.5 border border-gray-200">
+                    <p class="font-bold text-gray-800 text-sm mb-1"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Tips Penggunaan Database Excel:</p>
+                    <p>• Data tersimpan di memori browser (LocalStorage) dan dapat di-backup kapan saja ke file Excel.</p>
+                    <p>• Anda dapat mengedit file Excel hasil export di Microsoft Excel / Google Sheets, lalu mengunggahnya kembali ke portal ini.</p>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-6 mt-6 border-t border-gray-100">
+                <button type="button" onclick="closeExcelManagerModal()" class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-gray-100 text-gray-600 hover:bg-gray-200">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Candidate Modal -->
+    <div id="candidate-modal" class="fixed inset-0 z-[110] bg-gray-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl border border-gray-100">
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-gray-100">
+                <h3 id="candidate-modal-title" class="text-xl font-bold text-gray-900 font-display">Tambah / Edit Kandidat</h3>
+                <button type="button" onclick="closeCandidateModal()" class="text-gray-400 hover:text-gray-600 p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <form onsubmit="saveCandidate(event)" class="space-y-4">
+                <input type="hidden" id="cand-id">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Jabatan Pengurus</label>
+                    <select id="cand-pos" class="w-full bg-gray-50 border border-gray-300 rounded-xl p-3 text-sm font-semibold focus:ring-brand-500 focus:border-brand-500">
+                        <option value="ketua">Ketua Kelas</option>
+                        <option value="wakil">Wakil Ketua</option>
+                        <option value="bendahara1">Bendahara 1</option>
+                        <option value="bendahara2">Bendahara 2</option>
+                        <option value="sekretaris1">Sekretaris 1</option>
+                        <option value="sekretaris2">Sekretaris 2</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Nama Siswa Kandidat</label>
+                    <input type="text" id="cand-name" placeholder="Contoh: Arka Putra" required class="w-full bg-gray-50 border border-gray-300 rounded-xl p-3 text-sm focus:ring-brand-500 focus:border-brand-500 font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Motto / Visi Misi Singkat</label>
+                    <input type="text" id="cand-motto" placeholder="Contoh: DKV 1 Kreatif & Solid" class="w-full bg-gray-50 border border-gray-300 rounded-xl p-3 text-sm focus:ring-brand-500 focus:border-brand-500">
+                </div>
+                <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
+                    <button type="button" onclick="closeCandidateModal()" class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-gray-100 text-gray-600 hover:bg-gray-200">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl font-bold text-sm bg-brand-600 text-white hover:bg-brand-700 shadow-md">
+                        Simpan Kandidat
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Schedule Modal -->
+    <div id="schedule-modal" class="fixed inset-0 z-[110] bg-gray-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl border border-gray-100">
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-gray-100">
+                <h3 id="schedule-modal-title" class="text-xl font-bold text-gray-900 font-display">Tambah / Edit Jadwal</h3>
+                <button type="button" onclick="closeScheduleModal()" class="text-gray-400 hover:text-gray-600 p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <form onsubmit="saveSchedule(event)" class="space-y-4">
+                <input type="hidden" id="sched-item-id">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Hari</label>
+                    <select id="sched-day" class="w-full bg-gray-50 border border-gray-300 rounded-xl p-3 text-sm font-semibold focus:ring-brand-500 focus:border-brand-500">
+                        <option value="Senin">Senin</option>
+                        <option value="Selasa">Selasa</option>
+                        <option value="Rabu">Rabu</option>
+                        <option value="Kamis">Kamis</option>
+                        <option value="Jumat">Jumat</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Jam Pelajaran</label>
+                    <input type="text" id="sched-time" placeholder="Contoh: 07:00 - 08:30" required class="w-full bg-gray-50 border border-gray-300 rounded-xl p-3 text-sm focus:ring-brand-500 focus:border-brand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Mata Pelajaran / Kegiatan</label>
+                    <input type="text" id="sched-subject" placeholder="Nama mata pelajaran" required class="w-full bg-gray-50 border border-gray-300 rounded-xl p-3 text-sm focus:ring-brand-500 focus:border-brand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Nama Pengajar / Guru (Opsional)</label>
+                    <input type="text" id="sched-teacher" placeholder="Contoh: Bpk. Budi" class="w-full bg-gray-50 border border-gray-300 rounded-xl p-3 text-sm focus:ring-brand-500 focus:border-brand-500">
+                </div>
+                <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
+                    <button type="button" onclick="closeScheduleModal()" class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-gray-100 text-gray-600 hover:bg-gray-200">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl font-bold text-sm bg-brand-600 text-white hover:bg-brand-700 shadow-md">
+                        Simpan Jadwal
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Inventory Modal -->
+    <div id="inventory-modal" class="fixed inset-0 z-[110] bg-gray-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl border border-gray-100">
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-gray-100">
+                <h3 id="inventory-modal-title" class="text-xl font-bold text-gray-900 font-display">Tambah / Edit Inventaris</h3>
+                <button type="button" onclick="closeInventoryModal()" class="text-gray-400 hover:text-gray-600 p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <form onsubmit="saveInventory(event)" class="space-y-4">
+                <input type="hidden" id="inv-item-id">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Nama Barang</label>
+                    <input type="text" id="inv-name" placeholder="Contoh: Smart TV / Proyektor" required class="w-full bg-gray-50 border border-gray-300 rounded-xl p-3 text-sm focus:ring-brand-500 focus:border-brand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Jumlah</label>
+                    <input type="text" id="inv-qty" placeholder="Contoh: 2 Unit / 1 Set" required class="w-full bg-gray-50 border border-gray-300 rounded-xl p-3 text-sm focus:ring-brand-500 focus:border-brand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Kondisi</label>
+                    <select id="inv-condition" class="w-full bg-gray-50 border border-gray-300 rounded-xl p-3 text-sm font-semibold focus:ring-brand-500 focus:border-brand-500">
+                        <option value="Baik">Baik</option>
+                        <option value="Layak">Layak</option>
+                        <option value="Kurang">Kurang</option>
+                        <option value="Rusak">Rusak</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Catatan</label>
+                    <input type="text" id="inv-notes" placeholder="Contoh: Rutin di-service" class="w-full bg-gray-50 border border-gray-300 rounded-xl p-3 text-sm focus:ring-brand-500 focus:border-brand-500">
+                </div>
+                <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
+                    <button type="button" onclick="closeInventoryModal()" class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-gray-100 text-gray-600 hover:bg-gray-200">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl font-bold text-sm bg-brand-600 text-white hover:bg-brand-700 shadow-md">
+                        Simpan Barang
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="reset-modal" class="fixed inset-0 z-[110] bg-gray-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl border border-gray-100">
+            <div class="flex items-center gap-3 text-red-600 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-red-100 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 font-display">Reset Hasil Voting?</h3>
+                    <p class="text-xs text-gray-500">Tindakan ini tidak dapat dibatalkan.</p>
+                </div>
+            </div>
+            <p class="text-sm text-gray-600 mb-6">Semua perolehan suara akan dikembalikan menjadi <b>0 (nol)</b>. Apakah Anda yakin ingin melanjutkan?</p>
+            <div class="flex justify-end gap-3">
+                <button type="button" onclick="closeResetModal()" class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-gray-100 text-gray-600 hover:bg-gray-200">
+                    Batal
+                </button>
+                <button type="button" onclick="executeResetVotes()" class="px-6 py-2.5 rounded-xl font-bold text-sm bg-red-600 text-white hover:bg-red-700 shadow-md">
+                    Ya, Reset Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reusable Action Confirmation Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-[120] bg-gray-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl border border-gray-100">
+            <div class="flex items-center gap-3 text-amber-600 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-circle-exclamation text-xl"></i>
+                </div>
+                <div>
+                    <h3 id="confirm-modal-title" class="text-xl font-bold text-gray-900 font-display">Konfirmasi Action</h3>
+                </div>
+            </div>
+            <p id="confirm-modal-message" class="text-sm text-gray-600 mb-6"></p>
+            <div class="flex justify-end gap-3">
+                <button type="button" onclick="closeConfirmModal()" class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-gray-100 text-gray-600 hover:bg-gray-200">
+                    Batal
+                </button>
+                <button type="button" onclick="executeConfirmAction()" class="px-6 py-2.5 rounded-xl font-bold text-sm bg-red-600 text-white hover:bg-red-700 shadow-md">
+                    Lanjutkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex justify-center items-center gap-2 mb-6 opacity-80">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-blue-600 flex items-center justify-center text-white font-display font-bold text-xs shadow-lg">
+                    DKV
+                </div>
+                <span class="font-display font-bold text-xl text-white tracking-tight">X DKV 1</span>
+            </div>
+            <p class="mb-6 max-w-md mx-auto">Situs web portal resmi untuk Siswa/i Jurusan Desain Komunikasi Visual 1.</p>
+            <p class="text-sm">&copy; 2026 Kelas X DKV 1. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-3"></div>
+
+    <script>
+        const defaultVotingData = {
+            ketua: {
+                title: "Ketua Kelas",
+                candidates: [
+                    { id: 'k1', name: 'Arka Putra', motto: 'Solidaritas Tanpa Batas, Kreativitas Terus Mengudara.', img: '1e293b/ffffff', baseVotes: 18 },
+                    { id: 'k2', name: 'Bagas Wira', motto: 'Disiplin, Inovatif, dan Siap Mendengar Suara Kelas.', img: '0f172a/ffffff', baseVotes: 12 },
+                    { id: 'k3', name: 'Cinta Laura', motto: 'Menyatukan Visi, Mewujudkan Aksi Nyata DKV 1.', img: '334155/ffffff', baseVotes: 6 }
+                ]
+            },
+            wakil: {
+                title: "Wakil Ketua",
+                candidates: [
+                    { id: 'w1', name: 'Dion Mahesa', motto: 'Mendukung Ketua, Mengayomi Kelas.', img: '475569/ffffff', baseVotes: 15 },
+                    { id: 'w2', name: 'Elara Putri', motto: 'Kerja Cerdas, Kelas Tuntas.', img: '1e293b/ffffff', baseVotes: 21 }
+                ]
+            },
+            bendahara1: {
+                title: "Bendahara 1",
+                candidates: [
+                    { id: 'b1_1', name: 'Fiona Bella', motto: 'Uang Kas Aman, Hati Nyaman.', img: '0f172a/ffffff', baseVotes: 22 },
+                    { id: 'b1_2', name: 'Gilang Ramadhan', motto: 'Transparan dan Bertanggung Jawab.', img: '334155/ffffff', baseVotes: 14 }
+                ]
+            },
+            bendahara2: {
+                title: "Bendahara 2",
+                candidates: [
+                    { id: 'b2_1', name: 'Hana Safira', motto: 'Bantu Ben 1, Laporan Keuangan Selalu On Time.', img: '475569/ffffff', baseVotes: 19 },
+                    { id: 'b2_2', name: 'Ivan Gunawan', motto: 'Disiplin Nagih, Bijak Mengelola.', img: '1e293b/ffffff', baseVotes: 17 }
+                ]
+            },
+            sekretaris1: {
+                title: "Sekretaris 1",
+                candidates: [
+                    { id: 's1_1', name: 'Jasmine Nada', motto: 'Catatan Rapi, Informasi Terkendali.', img: '0f172a/ffffff', baseVotes: 24 },
+                    { id: 's1_2', name: 'Kevin Julio', motto: 'Tulisan Indah, Dokumen Aman.', img: '334155/ffffff', baseVotes: 12 }
+                ]
+            },
+            sekretaris2: {
+                title: "Sekretaris 2",
+                candidates: [
+                    { id: 's2_1', name: 'Lia Ananda', motto: 'Bantu Sek 1, Absensi Selalu Akurat.', img: '475569/ffffff', baseVotes: 16 },
+                    { id: 's2_2', name: 'Mahendra Yasa', motto: 'Siap Backup Data dan Administrasi Kelas.', img: '1e293b/ffffff', baseVotes: 20 }
+                ]
+            }
+        };
+
+        const defaultScheduleData = {
+            Senin: [
+                { id: 'sc1', time: '07:00 - 08:00', subject: 'Upacara Bendera', teacher: '' },
+                { id: 'sc2', time: '08:00 - 10:15', subject: 'Matematika', teacher: 'Ibu Ratna' },
+                { id: 'sc3', time: '10:30 - 12:00', subject: 'Dasar Desain Grafis', teacher: 'Bpk. Budi' },
+                { id: 'sc4', time: '12:30 - 15:00', subject: 'Bahasa Inggris', teacher: 'Mr. Smith' }
+            ],
+            Selasa: [
+                { id: 'sc5', time: '07:00 - 09:15', subject: 'Nirmana 2D', teacher: 'Ibu Sari' },
+                { id: 'sc6', time: '09:15 - 11:30', subject: 'Sejarah Indonesia', teacher: 'Bpk. Ahmad' },
+                { id: 'sc7', time: '12:30 - 15:00', subject: 'Pendidikan Agama', teacher: 'Bpk. Ust. Hasan' }
+            ],
+            Rabu: [
+                { id: 'sc8', time: '07:00 - 10:15', subject: 'Tipografi', teacher: 'Bpk. Budi' },
+                { id: 'sc9', time: '10:30 - 12:00', subject: 'Seni Budaya', teacher: 'Ibu Diana' },
+                { id: 'sc10', time: '12:30 - 15:00', subject: 'Fisika', teacher: 'Bpk. Joko' }
+            ],
+            Kamis: [
+                { id: 'sc11', time: '07:00 - 09:15', subject: 'Penjaskes', teacher: 'Bpk. Doni' },
+                { id: 'sc12', time: '09:15 - 11:30', subject: 'Bahasa Indonesia', teacher: 'Ibu Maya' },
+                { id: 'sc13', time: '12:30 - 15:00', subject: 'Komputer Grafis', teacher: 'Ibu Tari' }
+            ],
+            Jumat: [
+                { id: 'sc14', time: '07:00 - 08:30', subject: 'Pramuka / Ekskul', teacher: '' },
+                { id: 'sc15', time: '08:30 - 10:00', subject: 'Kimia', teacher: 'Ibu Susi' },
+                { id: 'sc16', time: '10:00 - 11:30', subject: 'KWU', teacher: 'Bpk. Hendra' }
+            ]
+        };
+
+        const defaultInventoryData = [
+            { id: 'inv1', name: 'Smart TV / Proyektor', icon: 'fa-tv text-brand-400', qty: '1 Unit', condition: 'Baik', notes: 'Digunakan untuk presentasi desain' },
+            { id: 'inv2', name: 'AC (Air Conditioner)', icon: 'fa-snowflake text-blue-400', qty: '2 Unit', condition: 'Baik', notes: 'Rutin di-service tiap 3 bulan' },
+            { id: 'inv3', name: 'Whiteboard Besar', icon: 'fa-chalkboard text-gray-400', qty: '1 Buah', condition: 'Layak', notes: 'Ada sedikit noda spidol' },
+            { id: 'inv4', name: 'Spidol Boardmarker', icon: 'fa-pen text-purple-400', qty: '4 Buah', condition: 'Kurang', notes: 'Tinta spidol mulai habis' },
+            { id: 'inv5', name: 'Alat Kebersihan', icon: 'fa-broom text-yellow-600', qty: '1 Set', condition: 'Baik', notes: 'Lengkap di belakang kelas' }
+        ];
+
+        let votingData = JSON.parse(localStorage.getItem('dkv1_voting_data')) || defaultVotingData;
+        let scheduleData = JSON.parse(localStorage.getItem('dkv1_schedule_data')) || defaultScheduleData;
+        let inventoryData = JSON.parse(localStorage.getItem('dkv1_inventory_data')) || defaultInventoryData;
+        let userVotes = JSON.parse(localStorage.getItem('dkv1_user_votes')) || {};
+        let currentPosition = 'ketua';
+        let actionToConfirm = null;
+
+        // Utility: Generate Unique ID
+        function generateId() {
+            return Math.random().toString(36).substring(2, 9);
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const icon = type === 'success' ? 'fa-check-circle text-emerald-500' : (type === 'error' ? 'fa-xmark-circle text-red-500' : 'fa-info-circle text-blue-500');
+            const bg = type === 'success' ? 'bg-white border-l-4 border-emerald-500' : (type === 'error' ? 'bg-white border-l-4 border-red-500' : 'bg-gray-900 text-white');
+            const textColor = type === 'default' ? 'text-white' : 'text-gray-800';
+            
+            toast.className = `flex items-center gap-3 px-4 py-3 rounded-lg shadow-xl ${bg} transform translate-y-10 opacity-0 transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-lg"></i> <span class="text-sm font-semibold ${textColor}">${message}</span>`;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 10);
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-10');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // --- Schedule Section ---
+        function renderSchedule() {
+            const container = document.getElementById('schedule-container');
+            container.innerHTML = '';
+            const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+
+            days.forEach(day => {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'bg-gray-50 rounded-2xl p-5 border border-gray-100 shadow-sm relative group hover:shadow-md transition-all';
+                
+                let itemsHtml = (scheduleData[day] || []).map(item => `
+                    <div class="relative py-3 group/item border-b border-gray-200 last:border-0 hover:bg-white rounded-lg px-2 -mx-2 transition-colors">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-[11px] font-bold text-brand-600 mb-0.5"><i class="fa-regular fa-clock mr-1"></i>${item.time}</p>
+                                <p class="text-sm font-bold text-gray-900 leading-tight">${item.subject}</p>
+                                ${item.teacher ? `<p class="text-xs text-gray-500 mt-1"><i class="fa-solid fa-user-pen mr-1"></i>${item.teacher}</p>` : ''}
+                            </div>
+                            <div class="opacity-0 group-hover/item:opacity-100 transition-opacity flex flex-col gap-1 absolute right-2 top-2 bg-white/90 backdrop-blur-sm p-1 rounded-md shadow-sm border border-gray-100">
+                                <button onclick="editSchedule('${day}', '${item.id}')" class="text-xs text-blue-500 hover:text-blue-700 p-1"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="deleteSchedule('${day}', '${item.id}')" class="text-xs text-red-500 hover:text-red-700 p-1"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                if(!itemsHtml) itemsHtml = `<p class="text-xs text-gray-400 italic text-center py-4">Belum ada jadwal</p>`;
+
+                dayDiv.innerHTML = `
+                    <h4 class="font-display font-bold text-lg text-gray-900 mb-4 pb-2 border-b-2 border-brand-100 flex items-center justify-between">
+                        ${day}
+                    </h4>
+                    <div class="space-y-1">${itemsHtml}</div>
+                `;
+                container.appendChild(dayDiv);
+            });
+        }
+
+        function openScheduleModal(day = 'Senin', itemId = null) {
+            document.getElementById('sched-day').value = day;
+            if (itemId) {
+                const item = scheduleData[day].find(i => i.id === itemId);
+                document.getElementById('schedule-modal-title').innerText = 'Edit Jadwal';
+                document.getElementById('sched-item-id').value = itemId;
+                document.getElementById('sched-time').value = item.time;
+                document.getElementById('sched-subject').value = item.subject;
+                document.getElementById('sched-teacher').value = item.teacher;
+            } else {
+                document.getElementById('schedule-modal-title').innerText = 'Tambah Jadwal';
+                document.getElementById('sched-item-id').value = '';
+                document.getElementById('sched-time').value = '';
+                document.getElementById('sched-subject').value = '';
+                document.getElementById('sched-teacher').value = '';
+            }
+            document.getElementById('schedule-modal').classList.remove('hidden');
+        }
+
+        function closeScheduleModal() {
+            document.getElementById('schedule-modal').classList.add('hidden');
+        }
+
+        function saveSchedule(e) {
+            e.preventDefault();
+            const day = document.getElementById('sched-day').value;
+            const id = document.getElementById('sched-item-id').value;
+            const time = document.getElementById('sched-time').value;
+            const subject = document.getElementById('sched-subject').value;
+            const teacher = document.getElementById('sched-teacher').value;
+
+            if (!scheduleData[day]) scheduleData[day] = [];
+
+            if (id) {
+                const index = scheduleData[day].findIndex(i => i.id === id);
+                if(index !== -1) scheduleData[day][index] = { id, time, subject, teacher };
+                showToast('Jadwal berhasil diupdate');
+            } else {
+                scheduleData[day].push({ id: generateId(), time, subject, teacher });
+                // Sort by time simple string comparison
+                scheduleData[day].sort((a, b) => a.time.localeCompare(b.time));
+                showToast('Jadwal berhasil ditambahkan');
+            }
+
+            localStorage.setItem('dkv1_schedule_data', JSON.stringify(scheduleData));
+            renderSchedule();
+            closeScheduleModal();
+        }
+
+        function editSchedule(day, id) { openScheduleModal(day, id); }
+        function deleteSchedule(day, id) {
+            confirmAction('Hapus jadwal ini?', () => {
+                scheduleData[day] = scheduleData[day].filter(i => i.id !== id);
+                localStorage.setItem('dkv1_schedule_data', JSON.stringify(scheduleData));
+                renderSchedule();
+                showToast('Jadwal dihapus');
+            });
+        }
+
+        // --- Inventory Section ---
+        function renderInventory() {
+            const tbody = document.getElementById('inventory-tbody');
+            if (inventoryData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-gray-500 italic">Belum ada data inventaris</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = inventoryData.map((item, index) => `
+                <tr class="hover:bg-gray-800/50 transition-colors group">
+                    <td class="p-4 text-center text-gray-500 font-medium">${index + 1}</td>
+                    <td class="p-4 font-semibold text-gray-200">
+                        <i class="fa-solid ${item.icon || 'fa-box text-gray-500'} w-6"></i> ${item.name}
+                    </td>
+                    <td class="p-4 text-center font-bold text-brand-300">${item.qty}</td>
+                    <td class="p-4">
+                        <span class="px-2 py-1 text-xs font-bold rounded-md ${
+                            item.condition === 'Baik' ? 'bg-emerald-900/50 text-emerald-400 border border-emerald-800' : 
+                            item.condition === 'Layak' ? 'bg-blue-900/50 text-blue-400 border border-blue-800' :
+                            item.condition === 'Kurang' ? 'bg-yellow-900/50 text-yellow-400 border border-yellow-800' :
+                            'bg-red-900/50 text-red-400 border border-red-800'
+                        }">${item.condition}</span>
+                    </td>
+                    <td class="p-4 text-sm text-gray-400">${item.notes || '-'}</td>
+                    <td class="p-4 text-center">
+                        <div class="flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onclick="editInventory('${item.id}')" class="w-8 h-8 rounded bg-gray-700 hover:bg-blue-600 text-white flex items-center justify-center transition-colors"><i class="fa-solid fa-pen text-xs"></i></button>
+                            <button onclick="deleteInventory('${item.id}')" class="w-8 h-8 rounded bg-gray-700 hover:bg-red-600 text-white flex items-center justify-center transition-colors"><i class="fa-solid fa-trash text-xs"></i></button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openInventoryModal(id = null) {
+            if (id) {
+                const item = inventoryData.find(i => i.id === id);
+                document.getElementById('inventory-modal-title').innerText = 'Edit Barang';
+                document.getElementById('inv-item-id').value = item.id;
+                document.getElementById('inv-name').value = item.name;
+                document.getElementById('inv-qty').value = item.qty;
+                document.getElementById('inv-condition').value = item.condition;
+                document.getElementById('inv-notes').value = item.notes || '';
+            } else {
+                document.getElementById('inventory-modal-title').innerText = 'Tambah Barang';
+                document.getElementById('inv-item-id').value = '';
+                document.getElementById('inv-name').value = '';
+                document.getElementById('inv-qty').value = '';
+                document.getElementById('inv-condition').value = 'Baik';
+                document.getElementById('inv-notes').value = '';
+            }
+            document.getElementById('inventory-modal').classList.remove('hidden');
+        }
+
+        function closeInventoryModal() {
+            document.getElementById('inventory-modal').classList.add('hidden');
+        }
+
+        function saveInventory(e) {
+            e.preventDefault();
+            const id = document.getElementById('inv-item-id').value;
+            const name = document.getElementById('inv-name').value;
+            const qty = document.getElementById('inv-qty').value;
+            const condition = document.getElementById('inv-condition').value;
+            const notes = document.getElementById('inv-notes').value;
+
+            // Simple auto-icon based on name keyword
+            let icon = 'fa-box text-gray-400';
+            const nameLower = name.toLowerCase();
+            if(nameLower.includes('tv') || nameLower.includes('proyektor')) icon = 'fa-tv text-brand-400';
+            else if(nameLower.includes('ac') || nameLower.includes('kipas')) icon = 'fa-snowflake text-blue-400';
+            else if(nameLower.includes('papan') || nameLower.includes('board')) icon = 'fa-chalkboard text-gray-300';
+            else if(nameLower.includes('spidol') || nameLower.includes('pena')) icon = 'fa-pen text-purple-400';
+            else if(nameLower.includes('sapu') || nameLower.includes('bersih')) icon = 'fa-broom text-yellow-500';
+            else if(nameLower.includes('meja') || nameLower.includes('kursi')) icon = 'fa-chair text-amber-600';
+
+            if (id) {
+                const index = inventoryData.findIndex(i => i.id === id);
+                if(index !== -1) {
+                    // Keep old icon if it wasn't a default box, otherwise update
+                    icon = inventoryData[index].icon.includes('fa-box') ? icon : inventoryData[index].icon;
+                    inventoryData[index] = { id, name, qty, condition, notes, icon };
+                }
+                showToast('Barang berhasil diupdate');
+            } else {
+                inventoryData.push({ id: generateId(), name, qty, condition, notes, icon });
+                showToast('Barang berhasil ditambahkan');
+            }
+
+            localStorage.setItem('dkv1_inventory_data', JSON.stringify(inventoryData));
+            renderInventory();
+            closeInventoryModal();
+        }
+
+        function editInventory(id) { openInventoryModal(id); }
+        function deleteInventory(id) {
+            confirmAction('Hapus barang ini dari inventaris?', () => {
+                inventoryData = inventoryData.filter(i => i.id !== id);
+                localStorage.setItem('dkv1_inventory_data', JSON.stringify(inventoryData));
+                renderInventory();
+                showToast('Barang dihapus');
+            });
+        }
+
+        // --- Voting Section ---
+        function switchVotingView(view) {
+            document.getElementById('voting-bilik-view').classList.add('hidden');
+            document.getElementById('voting-results-view').classList.add('hidden');
+            document.getElementById('voting-manage-view').classList.add('hidden');
+
+            document.getElementById('mode-vote-btn').className = "px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 text-gray-600 hover:text-gray-900";
+            document.getElementById('mode-results-btn').className = "px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 text-gray-600 hover:text-gray-900";
+            document.getElementById('mode-manage-btn').className = "px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 text-gray-600 hover:text-gray-900";
+
+            if (view === 'vote') {
+                document.getElementById('voting-bilik-view').classList.remove('hidden');
+                document.getElementById('mode-vote-btn').className = "px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 bg-white text-gray-900 shadow-sm";
+                renderTabs();
+                renderCandidates();
+            } else if (view === 'results') {
+                document.getElementById('voting-results-view').classList.remove('hidden');
+                document.getElementById('mode-results-btn').className = "px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 bg-white text-gray-900 shadow-sm";
+                renderResults();
+            } else if (view === 'manage') {
+                document.getElementById('voting-manage-view').classList.remove('hidden');
+                document.getElementById('mode-manage-btn').className = "px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 bg-white text-gray-900 shadow-sm";
+                renderManageView();
+            }
+        }
+
+        function renderTabs() {
+            const tabsContainer = document.getElementById('voting-tabs');
+            tabsContainer.innerHTML = '';
+            
+            Object.keys(votingData).forEach(key => {
+                const isSelected = currentPosition === key;
+                const pos = votingData[key];
+                const btn = document.createElement('button');
+                btn.className = `px-4 py-2 rounded-xl text-sm font-bold transition-all ${isSelected ? 'bg-brand-600 text-white shadow-md' : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'}`;
+                
+                // Cek apakah user sudah vote di posisi ini
+                const hasVoted = userVotes[key];
+                btn.innerHTML = `${pos.title} ${hasVoted ? '<i class="fa-solid fa-circle-check text-green-400 ml-1"></i>' : ''}`;
+                
+                btn.onclick = () => {
+                    currentPosition = key;
+                    renderTabs();
+                    renderCandidates();
+                };
+                tabsContainer.appendChild(btn);
+            });
+        }
+
+        function renderCandidates() {
+            const container = document.getElementById('voting-container');
+            container.innerHTML = '';
+            
+            const position = votingData[currentPosition];
+            const hasVoted = userVotes[currentPosition];
+            
+            if(position.candidates.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-10 text-gray-500"><i class="fa-solid fa-user-xmark text-4xl mb-3 text-gray-300 block"></i>Belum ada kandidat untuk jabatan ini.</div>`;
+                return;
+            }
+
+            position.candidates.forEach((cand, index) => {
+                const isSelectedVote = hasVoted === cand.id;
+                
+                let cardClass = "bg-white rounded-2xl overflow-hidden border-2 transition-all duration-300 flex flex-col group relative";
+                if (hasVoted) {
+                    cardClass += isSelectedVote ? " border-brand-500 shadow-lg ring-4 ring-brand-500/20 scale-[1.02]" : " border-gray-200 opacity-60 grayscale-[50%]";
+                } else {
+                    cardClass += " border-gray-100 shadow-md hover:shadow-xl hover:-translate-y-1 hover:border-brand-300";
+                }
+
+                container.innerHTML += `
+                    <div class="${cardClass}">
+                        ${isSelectedVote ? '<div class="absolute top-4 right-4 z-10 w-8 h-8 bg-brand-500 rounded-full flex items-center justify-center text-white shadow-md"><i class="fa-solid fa-check"></i></div>' : ''}
+                        
+                        <div class="h-32 bg-gradient-to-br from-gray-100 to-gray-200 relative flex justify-center items-end pt-4 overflow-hidden">
+                            <!-- Placeholder Image using UI Avatars if no real img -->
+                            <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(cand.name)}&background=${cand.img}&color=fff&size=150&font-size=0.33" alt="${cand.name}" class="w-24 h-24 rounded-t-2xl object-cover shadow-[0_-5px_15px_rgba(0,0,0,0.1)] relative z-10 translate-y-2 group-hover:translate-y-0 transition-transform">
+                            
+                            <!-- Nomor Urut -->
+                            <div class="absolute top-3 left-3 w-8 h-8 bg-white/80 backdrop-blur rounded-lg flex items-center justify-center font-black text-gray-800 shadow-sm">
+                                ${index + 1}
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between bg-white z-20">
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900 font-display text-center mb-2">${cand.name}</h4>
+                                <p class="text-xs text-center text-brand-600 font-bold uppercase tracking-wider mb-4 border-b border-gray-100 pb-3">Calon ${position.title}</p>
+                                <p class="text-sm text-gray-600 text-center italic mb-6">"${cand.motto}"</p>
+                            </div>
+                            
+                            <button 
+                                onclick="castVote('${currentPosition}', '${cand.id}')" 
+                                ${hasVoted ? 'disabled' : ''}
+                                class="w-full py-3 rounded-xl font-bold text-sm transition-all shadow-sm flex items-center justify-center gap-2 ${
+                                    hasVoted 
+                                    ? (isSelectedVote ? 'bg-brand-500 text-white cursor-default' : 'bg-gray-100 text-gray-400 cursor-not-allowed')
+                                    : 'bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white border border-brand-200 hover:border-transparent'
+                                }">
+                                ${hasVoted ? (isSelectedVote ? 'Suara Anda' : 'Telah Memilih') : '<i class="fa-solid fa-check-to-slot"></i> Pilih Kandidat'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function castVote(positionKey, candidateId) {
+            confirmAction('Yakin ingin memilih kandidat ini? Pilihan tidak dapat diubah.', () => {
+                // Catat user sudah vote (di local device ini)
+                userVotes[positionKey] = candidateId;
+                localStorage.setItem('dkv1_user_votes', JSON.stringify(userVotes));
+
+                // Tambah vote ke data
+                const candIndex = votingData[positionKey].candidates.findIndex(c => c.id === candidateId);
+                if(candIndex !== -1) {
+                    if(!votingData[positionKey].candidates[candIndex].baseVotes) votingData[positionKey].candidates[candIndex].baseVotes = 0;
+                    votingData[positionKey].candidates[candIndex].baseVotes += 1;
+                    localStorage.setItem('dkv1_voting_data', JSON.stringify(votingData));
+                }
+
+                showToast('Terima kasih! Suara Anda berhasil masuk.');
+                renderTabs();
+                renderCandidates();
+            });
+        }
+
+        function renderResults() {
+            const container = document.getElementById('results-container');
+            container.innerHTML = '';
+            
+            Object.keys(votingData).forEach(key => {
+                const pos = votingData[key];
+                
+                // Sort candidates by votes descending
+                const sortedCands = [...pos.candidates].sort((a, b) => (b.baseVotes || 0) - (a.baseVotes || 0));
+                const totalVotes = sortedCands.reduce((sum, c) => sum + (c.baseVotes || 0), 0);
+                
+                let resultsHtml = '';
+                if(sortedCands.length === 0) {
+                    resultsHtml = `<p class="text-sm text-gray-500 italic">Belum ada kandidat.</p>`;
+                } else {
+                    resultsHtml = sortedCands.map((cand, idx) => {
+                        const votes = cand.baseVotes || 0;
+                        const percentage = totalVotes === 0 ? 0 : Math.round((votes / totalVotes) * 100);
+                        const isWinner = idx === 0 && votes > 0; // Simple logic: highest vote is winner (ties not handled for simplicity)
+
+                        return `
+                            <div class="mb-4 last:mb-0">
+                                <div class="flex justify-between items-end mb-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-bold text-gray-800 text-sm">${cand.name}</span>
+                                        ${isWinner ? '<i class="fa-solid fa-crown text-yellow-500 text-xs" title="Suara Terbanyak"></i>' : ''}
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="font-bold text-brand-600 text-sm">${votes} Suara</span>
+                                        <span class="text-xs text-gray-500 ml-1">(${percentage}%)</span>
+                                    </div>
+                                </div>
+                                <div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
+                                    <div class="bg-gradient-to-r ${isWinner ? 'from-brand-400 to-brand-600' : 'from-gray-300 to-gray-400'} h-2.5 rounded-full transition-all duration-1000" style="width: ${percentage}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                container.innerHTML += `
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center gap-3 mb-5 pb-3 border-b border-gray-100">
+                            <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center text-brand-600">
+                                <i class="fa-solid ${getIconForPosition(key)}"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-lg text-gray-900">${pos.title}</h4>
+                                <p class="text-xs text-gray-500">Total Suara Masuk: ${totalVotes}</p>
+                            </div>
+                        </div>
+                        <div>${resultsHtml}</div>
+                    </div>
+                `;
+            });
+        }
+
+        // Manage Candidates Logic
+        function renderManageView() {
+            const posKey = document.getElementById('manage-position-select').value;
+            const container = document.getElementById('manage-candidates-list');
+            const candidates = votingData[posKey].candidates;
+
+            if (candidates.length === 0) {
+                container.innerHTML = `<div class="text-center py-6 text-gray-500 bg-gray-50 rounded-xl border border-dashed border-gray-200">Belum ada kandidat untuk jabatan ini.</div>`;
+                return;
+            }
+
+            container.innerHTML = candidates.map((cand, idx) => `
+                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl border border-gray-200 hover:border-brand-300 transition-colors">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-gray-200 overflow-hidden flex-shrink-0">
+                            <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(cand.name)}&background=${cand.img}&color=fff" alt="${cand.name}" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-gray-800 text-sm">${cand.name}</h5>
+                            <p class="text-xs text-gray-500 truncate max-w-[200px] md:max-w-md">${cand.motto}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="editCandidate('${posKey}', '${cand.id}')" class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Edit">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button onclick="deleteCandidate('${posKey}', '${cand.id}')" class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors" title="Hapus">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCandidateModal(posKey = null, candId = null) {
+            const select = document.getElementById('cand-pos');
+            if (posKey) select.value = posKey;
+            else select.value = document.getElementById('manage-position-select').value;
+
+            if (candId) {
+                const cand = votingData[select.value].candidates.find(c => c.id === candId);
+                document.getElementById('candidate-modal-title').innerText = 'Edit Kandidat';
+                document.getElementById('cand-id').value = candId;
+                document.getElementById('cand-name').value = cand.name;
+                document.getElementById('cand-motto').value = cand.motto;
+            } else {
+                document.getElementById('candidate-modal-title').innerText = 'Tambah Kandidat Baru';
+                document.getElementById('cand-id').value = '';
+                document.getElementById('cand-name').value = '';
+                document.getElementById('cand-motto').value = '';
+            }
+            document.getElementById('candidate-modal').classList.remove('hidden');
+        }
+
+        function closeCandidateModal() {
+            document.getElementById('candidate-modal').classList.add('hidden');
+        }
+
+        function saveCandidate(e) {
+            e.preventDefault();
+            const posKey = document.getElementById('cand-pos').value;
+            const id = document.getElementById('cand-id').value;
+            const name = document.getElementById('cand-name').value;
+            const motto = document.getElementById('cand-motto').value;
+
+            // Generate random color hex for avatar background
+            const randomColor = Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+
+            if (id) {
+                const index = votingData[posKey].candidates.findIndex(c => c.id === id);
+                if (index !== -1) {
+                    votingData[posKey].candidates[index].name = name;
+                    votingData[posKey].candidates[index].motto = motto;
+                }
+                showToast('Data kandidat diperbarui');
+            } else {
+                votingData[posKey].candidates.push({
+                    id: generateId(),
+                    name: name,
+                    motto: motto,
+                    img: randomColor,
+                    baseVotes: 0
+                });
+                showToast('Kandidat baru berhasil ditambahkan');
+            }
+
+            localStorage.setItem('dkv1_voting_data', JSON.stringify(votingData));
+            
+            // Auto update manage view dropdown if changed
+            document.getElementById('manage-position-select').value = posKey;
+            renderManageView();
+            closeCandidateModal();
+        }
+
+        function editCandidate(posKey, id) {
+            openCandidateModal(posKey, id);
+        }
+
+        function deleteCandidate(posKey, id) {
+            confirmAction('Hapus kandidat ini secara permanen? Suara yang masuk untuknya akan hilang.', () => {
+                votingData[posKey].candidates = votingData[posKey].candidates.filter(c => c.id !== id);
+                localStorage.setItem('dkv1_voting_data', JSON.stringify(votingData));
+                renderManageView();
+                showToast('Kandidat dihapus');
+            });
+        }
+
+        function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+        function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+        
+        function executeResetVotes() {
+            Object.keys(votingData).forEach(key => {
+                votingData[key].candidates.forEach(cand => { cand.baseVotes = 0; });
+            });
+            userVotes = {}; // Clear user votes locally too
+            localStorage.setItem('dkv1_voting_data', JSON.stringify(votingData));
+            localStorage.setItem('dkv1_user_votes', JSON.stringify(userVotes));
+            
+            renderResults();
+            if(!document.getElementById('voting-bilik-view').classList.contains('hidden')){
+                renderTabs(); renderCandidates();
+            }
+            closeResetModal();
+            showToast('Semua suara berhasil direset.', 'info');
+        }
+
+        // Apply Results to Visual Structure
+        function applyResultsToStructure() {
+            Object.keys(votingData).forEach(key => {
+                const pos = votingData[key];
+                const sortedCands = [...pos.candidates].sort((a, b) => (b.baseVotes || 0) - (a.baseVotes || 0));
+                
+                const card = document.getElementById(`card-${key}`);
+                if(!card) return;
+
+                const nameElement = card.querySelector('.struct-name');
+                const iconContainer = card.querySelector('.font-icon');
+
+                if(sortedCands.length > 0 && (sortedCands[0].baseVotes || 0) > 0) {
+                    const winnerName = sortedCands[0].name;
+                    nameElement.innerText = winnerName;
+                    nameElement.classList.replace('text-gray-700', 'text-brand-700');
+                    card.classList.remove('opacity-70', 'border-dashed');
+                    card.classList.add('border-brand-400', 'shadow-lg');
+                    
+                    if(iconContainer) {
+                        iconContainer.classList.replace('bg-gray-100', 'bg-brand-100');
+                        iconContainer.classList.replace('text-gray-400', 'text-brand-600');
+                    }
+                } else {
+                    nameElement.innerText = "Menunggu Voting";
+                    nameElement.classList.replace('text-brand-700', 'text-gray-700');
+                    card.classList.add('opacity-70', 'border-dashed');
+                    card.classList.remove('border-brand-400', 'shadow-lg');
+                    if(iconContainer) {
+                        iconContainer.classList.replace('bg-brand-100', 'bg-gray-100');
+                        iconContainer.classList.replace('text-brand-600', 'text-gray-400');
+                    }
+                }
+            });
+            
+            showToast('Struktur kelas diperbarui berdasarkan hasil voting terbaru!');
+            window.location.hash = '#struktur';
+        }
+
+        function getIconForPosition(key) {
+            if(key.includes('ketua')) return 'fa-crown';
+            if(key.includes('wakil')) return 'fa-star';
+            if(key.includes('bendahara')) return 'fa-wallet';
+            if(key.includes('sekretaris')) return 'fa-pen-nib';
+            return 'fa-user';
+        }
+
+        // --- Confirmation Modal ---
+        function confirmAction(message, callback) {
+            document.getElementById('confirm-modal-message').innerText = message;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+            actionToConfirm = callback;
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            actionToConfirm = null;
+        }
+
+        function executeConfirmAction() {
+            if(actionToConfirm) actionToConfirm();
+            closeConfirmModal();
+        }
+
+        // --- EXCEL MANAGEMENT (SHEETJS) ---
+
+        function openExcelManagerModal() { document.getElementById('excel-manager-modal').classList.remove('hidden'); }
+        function closeExcelManagerModal() { document.getElementById('excel-manager-modal').classList.add('hidden'); }
+
+        function exportScheduleToExcel() {
+            let flatData = [];
+            const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+            days.forEach(day => {
+                (scheduleData[day] || []).forEach(item => {
+                    flatData.push({ 'Hari': day, 'Jam': item.time, 'Mata Pelajaran': item.subject, 'Pengajar': item.teacher || '-' });
+                });
+            });
+            const ws = XLSX.utils.json_to_sheet(flatData);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Jadwal Pelajaran");
+            XLSX.writeFile(wb, "Jadwal_Kelas_DKV1.xlsx");
+            showToast('Jadwal berhasil diekspor ke Excel');
+        }
+
+        function exportInventoryToExcel() {
+            const dataToExport = inventoryData.map(item => ({
+                'Nama Barang': item.name, 'Jumlah': item.qty, 'Kondisi': item.condition, 'Catatan': item.notes || '-'
+            }));
+            const ws = XLSX.utils.json_to_sheet(dataToExport);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Inventaris");
+            XLSX.writeFile(wb, "Inventaris_Kelas_DKV1.xlsx");
+            showToast('Inventaris berhasil diekspor ke Excel');
+        }
+
+        function exportVotingToExcel() {
+            let flatData = [];
+            Object.keys(votingData).forEach(key => {
+                const pos = votingData[key];
+                pos.candidates.forEach(cand => {
+                    flatData.push({
+                        'Jabatan': pos.title,
+                        'Nama Kandidat': cand.name,
+                        'Visi / Motto': cand.motto,
+                        'Perolehan Suara': cand.baseVotes || 0
+                    });
+                });
+            });
+            const ws = XLSX.utils.json_to_sheet(flatData);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Rekap Voting");
+            XLSX.writeFile(wb, "Hasil_Voting_DKV1.xlsx");
+            showToast('Rekap suara berhasil diekspor ke Excel');
+        }
+
+        function exportAllToExcel() {
+            const wb = XLSX.utils.book_new();
+
+            // 1. Schedule
+            let schedFlat = [];
+            const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+            days.forEach(day => {
+                (scheduleData[day] || []).forEach(item => schedFlat.push({ 'Hari': day, 'Jam': item.time, 'Mata Pelajaran': item.subject, 'Pengajar': item.teacher || '-' }));
+            });
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(schedFlat), "Jadwal Pelajaran");
+
+            // 2. Inventory
+            const invFlat = inventoryData.map(item => ({ 'Nama Barang': item.name, 'Jumlah': item.qty, 'Kondisi': item.condition, 'Catatan': item.notes || '-' }));
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(invFlat), "Inventaris");
+
+            // 3. Voting
+            let voteFlat = [];
+            Object.keys(votingData).forEach(key => {
+                votingData[key].candidates.forEach(cand => {
+                    voteFlat.push({ 'Jabatan': votingData[key].title, 'Nama Kandidat': cand.name, 'Perolehan Suara': cand.baseVotes || 0 });
+                });
+            });
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(voteFlat), "Rekap Voting");
+
+            XLSX.writeFile(wb, "Database_Lengkap_DKV1.xlsx");
+            showToast('Seluruh database berhasil diekspor!');
+            closeExcelManagerModal();
+        }
+
+        function importScheduleFromExcel(e) {
+            const file = e.target.files[0];
+            if(!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const wb = XLSX.read(data, {type: 'array'});
+                    const firstSheetName = wb.SheetNames[0];
+                    const jsonData = XLSX.utils.sheet_to_json(wb.Sheets[firstSheetName]);
+                    
+                    if(jsonData.length > 0) {
+                        // Reset schedule array structure
+                        scheduleData = { Senin: [], Selasa: [], Rabu: [], Kamis: [], Jumat: [] };
+                        
+                        jsonData.forEach(row => {
+                            const day = row['Hari'] || row['hari'];
+                            if(scheduleData[day] !== undefined) {
+                                scheduleData[day].push({
+                                    id: generateId(),
+                                    time: row['Jam'] || row['jam'] || '00:00',
+                                    subject: row['Mata Pelajaran'] || row['Mapel'] || row['mata pelajaran'] || '-',
+                                    teacher: row['Pengajar'] || row['Guru'] || row['pengajar'] || ''
+                                });
+                            }
+                        });
+                        
+                        // Sort by time
+                        Object.keys(scheduleData).forEach(d => {
+                            scheduleData[d].sort((a, b) => a.time.localeCompare(b.time));
+                        });
+
+                        localStorage.setItem('dkv1_schedule_data', JSON.stringify(scheduleData));
+                        renderSchedule();
+                        showToast('Jadwal berhasil di-import & diperbarui!');
+                    }
+                } catch(err) {
+                    showToast('Format Excel tidak sesuai.', 'error');
+                }
+            };
+            reader.readAsArrayBuffer(file);
+            e.target.value = ''; // reset input
+            closeExcelManagerModal();
+        }
+
+        function importInventoryFromExcel(e) {
+            const file = e.target.files[0];
+            if(!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const wb = XLSX.read(data, {type: 'array'});
+                    const firstSheetName = wb.SheetNames[0];
+                    const jsonData = XLSX.utils.sheet_to_json(wb.Sheets[firstSheetName]);
+                    
+                    if(jsonData.length > 0) {
+                        inventoryData = []; // Clear current
+                        jsonData.forEach(row => {
+                            const name = row['Nama Barang'] || row['nama barang'] || row['Barang'] || 'Unknown';
+                            // simple icon detection logic again
+                            let icon = 'fa-box text-gray-400';
+                            const nameLower = name.toLowerCase();
+                            if(nameLower.includes('tv') || nameLower.includes('proyektor')) icon = 'fa-tv text-brand-400';
+                            else if(nameLower.includes('ac') || nameLower.includes('kipas')) icon = 'fa-snowflake text-blue-400';
+                            else if(nameLower.includes('papan') || nameLower.includes('board')) icon = 'fa-chalkboard text-gray-300';
+                            else if(nameLower.includes('spidol')) icon = 'fa-pen text-purple-400';
+                            
+                            inventoryData.push({
+                                id: generateId(),
+                                name: name,
+                                qty: row['Jumlah'] || row['jumlah'] || '1',
+                                condition: row['Kondisi'] || row['kondisi'] || 'Baik',
+                                notes: row['Catatan'] || row['catatan'] || '',
+                                icon: icon
+                            });
+                        });
+
+                        localStorage.setItem('dkv1_inventory_data', JSON.stringify(inventoryData));
+                        renderInventory();
+                        showToast('Inventaris berhasil di-import & diperbarui!');
+                    }
+                } catch(err) {
+                    showToast('Format Excel tidak sesuai.', 'error');
+                }
+            };
+            reader.readAsArrayBuffer(file);
+            e.target.value = '';
+            closeExcelManagerModal();
+        }
+
+        // --- Mobile Menu Toggle ---
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Navbar blur effect on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                nav.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm');
+                nav.classList.remove('bg-white/50', 'border-transparent');
+            } else {
+                nav.classList.add('bg-white/50', 'border-transparent');
+                nav.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm');
+            }
+        });
+
+        // Initial Load
+        window.onload = () => {
+            renderSchedule();
+            renderInventory();
+            switchVotingView('vote'); // Default to Bilik Voting
+            applyResultsToStructure(); // Auto update structure based on saved votes
+        };
+    </script>
+</body>
+</html>
